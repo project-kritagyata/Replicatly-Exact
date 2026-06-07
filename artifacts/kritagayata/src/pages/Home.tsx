@@ -42,46 +42,25 @@ export default function Home() {
           className="relative max-w-3xl"
         >
           {/* Logo block */}
-          <motion.div variants={fadeUp} className="flex flex-col items-center mb-6">
+          <motion.div variants={fadeUp} className="flex flex-col items-center mb-8">
             <img
               src="/logo-full.png"
               alt="Project Kritagyata logo"
-              className="w-56 md:w-72 h-auto object-contain"
+              className="w-72 md:w-96 h-auto object-contain"
             />
             <p
-              className="font-serif text-xl md:text-2xl font-semibold tracking-wide mt-3"
+              className="font-serif text-3xl md:text-4xl font-semibold tracking-wide mt-4"
               style={{ color: "hsl(36,30%,95%)" }}
             >
               Project Kritagyata
             </p>
             <p
-              className="text-sm md:text-base font-medium mt-1 tracking-wide"
+              className="text-base md:text-xl font-medium mt-2 tracking-wide"
               style={{ color: "hsl(37,70%,65%)" }}
             >
               कृतज्ञता - Grateful hearts - filled with care
             </p>
           </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase mb-6 border"
-            style={{
-              backgroundColor: "hsl(345,45%,20%)",
-              borderColor: "hsl(345,40%,30%)",
-              color: "hsl(37,70%,65%)",
-            }}
-          >
-            Youth-Led NGO · Est. 2019
-          </motion.div>
-          <motion.h1
-            variants={fadeUp}
-            className="font-serif text-4xl md:text-6xl font-bold leading-tight mb-6"
-            style={{ color: "hsl(36,30%,95%)" }}
-            data-testid="hero-heading"
-          >
-            Giving Back with{" "}
-            <span style={{ color: "hsl(37,70%,65%)" }}>Gratitude</span>
-          </motion.h1>
           <motion.p
             variants={fadeUp}
             className="text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto"
