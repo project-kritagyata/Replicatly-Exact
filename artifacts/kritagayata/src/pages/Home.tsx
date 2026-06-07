@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Globe, Users, Heart } from "lucide-react";
@@ -41,6 +41,27 @@ export default function Home() {
           }}
           className="relative max-w-3xl"
         >
+          {/* Logo block */}
+          <motion.div variants={fadeUp} className="flex flex-col items-center mb-6">
+            <img
+              src="/logo-full.png"
+              alt="Project Kritagyata logo"
+              className="w-56 md:w-72 h-auto object-contain"
+            />
+            <p
+              className="font-serif text-xl md:text-2xl font-semibold tracking-wide mt-3"
+              style={{ color: "hsl(36,30%,95%)" }}
+            >
+              Project Kritagyata
+            </p>
+            <p
+              className="text-sm md:text-base font-medium mt-1 tracking-wide"
+              style={{ color: "hsl(37,70%,65%)" }}
+            >
+              कृतज्ञता - Grateful hearts - filled with care
+            </p>
+          </motion.div>
+
           <motion.div
             variants={fadeUp}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase mb-6 border"
