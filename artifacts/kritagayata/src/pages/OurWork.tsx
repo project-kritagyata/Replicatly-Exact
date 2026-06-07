@@ -55,7 +55,7 @@ export default function OurWork() {
             Our Work
           </h1>
           <p className="text-base max-w-xl mx-auto" style={{ color: "hsl(36,20%,72%)" }}>
-            From health camps and food drives to skill workshops and tree plantation — every project is a step towards a more equitable world.
+            From elder care visits to food and clothes distribution — every project is a step towards a more equitable world.
           </p>
         </motion.div>
       </section>
