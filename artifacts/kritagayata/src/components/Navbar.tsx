@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
+import { Instagram } from "lucide-react";
+
+const INSTAGRAM_URL = "https://www.instagram.com/projectkritagyata";
 
 const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLScorLtLhXrCs-lU5G_D5fGcKuYwMyGMQ_DaUz8sEzSAPVOljQ/viewform";
@@ -75,6 +78,15 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="transition-colors duration-200 text-[hsl(36,25%,80%)] hover:text-[hsl(37,70%,65%)]"
+              >
+                <Instagram size={18} />
+              </a>
               <a
                 href={GOOGLE_FORM_URL}
                 target="_blank"
