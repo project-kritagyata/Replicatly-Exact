@@ -351,8 +351,10 @@ export default function Home() {
               Whether you want to volunteer your time or support us financially, every act of giving shapes a better future.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link
-                href="/join-us"
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLScorLtLhXrCs-lU5G_D5fGcKuYwMyGMQ_DaUz8sEzSAPVOljQ/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-8 py-3 rounded text-sm font-semibold tracking-wide transition-all duration-200 hover:brightness-110"
                 style={{
                   backgroundColor: "hsl(345,60%,14%)",
@@ -361,7 +363,7 @@ export default function Home() {
                 data-testid="cta-join-us"
               >
                 Join Our Team
-              </Link>
+              </a>
               <a
                 href="https://www.instagram.com/projectkritagyata"
                 target="_blank"

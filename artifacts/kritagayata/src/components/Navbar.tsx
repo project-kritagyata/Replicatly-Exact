@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 
-const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdummy/viewform";
+const GOOGLE_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLScorLtLhXrCs-lU5G_D5fGcKuYwMyGMQ_DaUz8sEzSAPVOljQ/viewform";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,7 +24,6 @@ export default function Navbar() {
     { href: "/", label: "Home" },
     { href: "/our-work", label: "Our Work" },
     { href: "/gallery", label: "Gallery" },
-    { href: "/join-us", label: "Join Us" },
   ];
 
   return (
@@ -75,6 +75,15 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              <a
+                href={GOOGLE_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium tracking-wide transition-colors duration-200 text-[hsl(36,25%,80%)] hover:text-[hsl(37,70%,65%)]"
+                data-testid="nav-link-join-us"
+              >
+                Join Us
+              </a>
               <button
                 onClick={() => setDonateOpen(true)}
                 className="ml-2 px-5 py-2 rounded text-sm font-semibold tracking-wide transition-all duration-200 hover:brightness-110"
@@ -122,6 +131,16 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <a
+              href={GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-sm font-medium py-2 px-3 rounded transition-colors"
+              style={{ color: "hsl(36,25%,80%)" }}
+              onClick={() => setMenuOpen(false)}
+            >
+              Join Us
+            </a>
             <button
               onClick={() => {
                 setMenuOpen(false);

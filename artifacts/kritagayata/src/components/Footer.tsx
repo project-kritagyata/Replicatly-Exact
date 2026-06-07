@@ -52,7 +52,6 @@ export default function Footer() {
                 { href: "/", label: "Home" },
                 { href: "/our-work", label: "Our Work" },
                 { href: "/gallery", label: "Gallery" },
-                { href: "/join-us", label: "Join Us" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -64,6 +63,17 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLScorLtLhXrCs-lU5G_D5fGcKuYwMyGMQ_DaUz8sEzSAPVOljQ/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm transition-colors hover:opacity-80"
+                  style={{ color: "hsl(36,20%,70%)" }}
+                >
+                  Join Us
+                </a>
+              </li>
             </ul>
           </div>
 

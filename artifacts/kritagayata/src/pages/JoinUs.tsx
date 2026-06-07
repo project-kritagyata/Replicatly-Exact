@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const GOOGLE_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSdummy/viewform";
+  "https://docs.google.com/forms/d/e/1FAIpQLScorLtLhXrCs-lU5G_D5fGcKuYwMyGMQ_DaUz8sEzSAPVOljQ/viewform";
 
 const perks = [
   {
@@ -137,7 +137,7 @@ export default function JoinUs() {
               Fill out our volunteer application form and we'll get in touch with you shortly. We welcome people of all backgrounds and skill sets — all you need is the will to make a difference.
             </p>
             <a
-              href="https://www.instagram.com/projectkritagyata"
+              href={GOOGLE_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-10 py-3.5 rounded font-semibold text-sm tracking-wide transition-all duration-200 hover:brightness-110"
