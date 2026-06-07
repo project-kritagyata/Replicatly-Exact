@@ -1,22 +1,28 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for Project Kritagyata
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: projects
+    description: Project operations
+  - name: gallery
+    description: Gallery operations
+  - name: recruitment
+    description: Recruitment operations
+  - name: applications
+    description: Volunteer application operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +30,229 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      summary: List all projects
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+
+  /projects/stats:
+    get:
+      operationId: getProjectStats
+      tags: [projects]
+      summary: Get project statistics
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectStats"
+
+  /projects/{id}:
+    get:
+      operationId: getProject
+      tags: [projects]
+      summary: Get a project by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Project found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Not found
+
+  /gallery:
+    get:
+      operationId: listGalleryItems
+      tags: [gallery]
+      summary: List gallery items
+      responses:
+        "200":
+          description: Gallery items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GalleryItem"
+
+  /recruitment-roles:
+    get:
+      operationId: listRecruitmentRoles
+      tags: [recruitment]
+      summary: List open recruitment roles
+      responses:
+        "200":
+          description: List of roles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RecruitmentRole"
+
+  /applications:
+    post:
+      operationId: submitApplication
+      tags: [applications]
+      summary: Submit a volunteer application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationInput"
+      responses:
+        "201":
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    Project:
+      type: object
+      required: [id, title, description, category, year, imageUrl, beneficiaries]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        longDescription:
+          type: ["string", "null"]
+        category:
+          type: string
+        year:
+          type: integer
+        imageUrl:
+          type: string
+        beneficiaries:
+          type: integer
+        location:
+          type: ["string", "null"]
+        tags:
+          type: array
+          items:
+            type: string
+
+    ProjectStats:
+      type: object
+      required: [totalProjects, totalBeneficiaries, yearsActive, volunteers]
+      properties:
+        totalProjects:
+          type: integer
+        totalBeneficiaries:
+          type: integer
+        yearsActive:
+          type: integer
+        volunteers:
+          type: integer
+
+    GalleryItem:
+      type: object
+      required: [id, imageUrl, caption]
+      properties:
+        id:
+          type: integer
+        imageUrl:
+          type: string
+        caption:
+          type: string
+        projectId:
+          type: ["integer", "null"]
+
+    RecruitmentRole:
+      type: object
+      required: [id, title, department, commitment, isOpen]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        department:
+          type: string
+        commitment:
+          type: string
+        isOpen:
+          type: boolean
+        description:
+          type: ["string", "null"]
+        skills:
+          type: array
+          items:
+            type: string
+
+    ApplicationInput:
+      type: object
+      required: [fullName, email, phone, motivation, roleId]
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        motivation:
+          type: string
+        experience:
+          type: ["string", "null"]
+        availability:
+          type: ["string", "null"]
+        roleId:
+          type: integer
+
+    Application:
+      type: object
+      required: [id, fullName, email, phone, motivation, roleId]
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        motivation:
+          type: string
+        experience:
+          type: ["string", "null"]
+        availability:
+          type: ["string", "null"]
+        roleId:
+          type: integer
