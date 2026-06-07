@@ -299,7 +299,7 @@ export default function Home() {
                   Growing up, Nishtha witnessed first-hand the inequalities that communities around her faced — children without access to quality education, families struggling for basic healthcare, and elderly members left without support. Rather than looking away, she chose to act.
                 </p>
                 <p>
-                  In 2019, she founded Project Kritagyata — a name rooted in the Sanskrit word for gratitude. The belief was simple: if you have been fortunate enough to receive, the most meaningful thing you can do is give back.
+                  In 2025, at the age of 16, she founded Project Kritagyata — a name rooted in the Sanskrit word for gratitude. The belief was simple: if you have been fortunate enough to receive, the most meaningful thing you can do is give back.
                 </p>
                 <p>
                   What began as a small group of friends volunteering on weekends has grown into a movement of over 70 active volunteers, running impactful projects across healthcare, education, environment, and livelihood.
